@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Simple App</title>
+</head>
+<body>
+    <h1>Welcome to My Simple Web App!</h1>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <input type="text" name="message_text" placeholder="Type a new message..." required>
+        <button type="submit">Post Message</button>
+    </form>
+    <hr>
+    <p>Here are the messages from the database:</p>
+    <ul>
+        {% for msg in messages %}
+            <li>
+                {{ msg.text }}
+                <form method="POST" action="{% url 'delete_message' msg.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
